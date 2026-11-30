@@ -1,4 +1,5 @@
 
+library(dplyr)
 #### CREATE DATA ####
 
 # 1. Assign values
@@ -13,3 +14,8 @@ subjects_df = data.frame(subject, gender, age, depression)
 
 # 3. save data to a csv file
 write.csv(subjects_df, file = 'subjects_df.csv', row.names = FALSE)
+
+df_females_above_30 = subjects_df |>
+  filter(gender == 'Female', age > 30)
+
+write.csv(df_females_above_30, file = 'females_above_30.csv', row.names = FALSE)
